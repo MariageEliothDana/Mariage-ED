@@ -5,6 +5,7 @@ const transitionWash = document.querySelector('#transition-wash');
 const nameInput = document.querySelector('#name');
 const guestsSelect = document.querySelector('#guests');
 const singleGuestOnly = ['valentine', 'jason'];
+const RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxB6T3lYpNpCChRQTH6WmZkPDwRJQ55hYIRXYocWJiMAWKDlmouvk2H5vALGyFp3sUq/exec';
 
 function updateGuestOptions() {
   const names = nameInput.value.toLocaleLowerCase('fr-FR');
@@ -45,15 +46,21 @@ document.querySelector('#access-form').addEventListener('submit', (event) => {
     input.select();
   }
 });
-document.querySelector('#rsvp-form').addEventListener('submit', (event) => {
+document.querySelector('#rsvp-form').addEventListener('submit', async (event) => {
   event.preventDefault();
   const form = new FormData(event.currentTarget);
   const response = Object.fromEntries(form.entries());
-  response.events = [form.get('mairie'), form.get('domaine')];
-  response.dietType = form.get('dietType');
+  const payload = { prenoms: response.name, mairie: response.mairie, domaine: response.domaine, nombre: response.guests, regime: response.dietType, allergies: response.diet, chambre: response.room, message: response.message };
   const responses = JSON.parse(localStorage.getItem('wedding-demo-responses') || '[]');
   responses.push({...response, submittedAt: new Date().toISOString()});
   localStorage.setItem('wedding-demo-responses', JSON.stringify(responses));
-  document.querySelector('#success').textContent = 'Merci, votre réponse a bien été enregistrée dans cette démo.';
-  event.currentTarget.reset();
+  const success = document.querySelector('#success');
+  try {
+    await fetch(RSVP_ENDPOINT, { method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(payload) });
+    success.textContent = 'Merci, votre réponse a bien été envoyée.';
+    event.currentTarget.reset();
+    updateGuestOptions();
+  } catch (error) {
+    success.textContent = 'La réponse n’a pas pu être envoyée. Réessayez dans un instant.';
+  }
 });
