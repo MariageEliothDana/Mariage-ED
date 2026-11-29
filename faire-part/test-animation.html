@@ -40,6 +40,16 @@
     .open .seal { top: 12%; opacity: 0; }
     .open .card { transform: translateY(0) scale(1); box-shadow: 0 22px 35px #5f564533; }
     .open ~ .hint { opacity: 0; pointer-events: none; }
+    @media (max-width: 600px) {
+      .card-copy { width: min(100%, 300px); transform: translateY(-17%) scale(.88); transform-origin: center center; }
+      .card h1 { font-size: 46px; }
+      .card p { font-size: 10px; }
+      .card .intro { margin: 10px 0 7px; }
+      .card .date { margin-top: 6px; font-size: 19px; }
+      .card .venue { margin-top: 5px; }
+      .card .mairie { margin: 15px 0 10px; padding-top: 9px; font-size: 9px; }
+      .rsvp { font-size: 9px; padding: 8px 14px; transform: translateY(-10px); }
+    }
   </style>
 </head>
 <body>
