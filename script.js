@@ -6,6 +6,14 @@ const nameInput = document.querySelector('#name');
 const guestsSelect = document.querySelector('#guests');
 const singleGuestOnly = ['valentine', 'jason'];
 const RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxB6T3lYpNpCChRQTH6WmZkPDwRJQ55hYIRXYocWJiMAWKDlmouvk2H5vALGyFp3sUq/exec';
+const directInvite = new URLSearchParams(window.location.search).get('invite') === 'direct';
+
+if (directInvite) {
+  access.classList.add('hidden');
+  invitation.classList.remove('hidden', 'pre-reveal');
+  invitation.classList.add('revealing');
+  window.scrollTo(0, 0);
+}
 
 function updateGuestOptions() {
   const names = nameInput.value.toLocaleLowerCase('fr-FR');
