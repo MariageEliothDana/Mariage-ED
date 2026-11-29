@@ -12,7 +12,7 @@
     .envelope { position: absolute; inset: 0; overflow: hidden; perspective: 1400px; transform-style: preserve-3d; background: #f7f3ec url('envelope-clean.png') center / cover no-repeat; }
     .body-layer { position: absolute; inset: 0; z-index: 1; opacity: 0; background: url('envelope-body.png') center / cover no-repeat; transition: opacity .35s ease; }
     .card { position: absolute; z-index: 2; inset: 2.5% 4%; padding: 44px 24px 36px; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; background: #fffaf0 url('scene-clean.jpg') 52% center / cover no-repeat; transform: translateY(104%) scale(.94); transform-origin: center bottom; transition: transform 1.35s 1.85s cubic-bezier(.2,.85,.25,1), box-shadow 1.2s 1.85s; box-shadow: 0 12px 24px #5f564522; }
-    .card-copy { position: relative; z-index: 2; width: min(100%, 310px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transform: translateY(-14%); }
+    .card-copy { position: relative; z-index: 2; width: min(100%, 310px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transform: translateY(-8%); }
     .card > .card-copy { position: relative; z-index: 2; }
     .card-foliage { position: absolute; z-index: 1; width: 45%; height: auto; pointer-events: none; user-select: none; }
     .card-foliage.top-left { top: -2%; left: -2%; }
@@ -22,9 +22,9 @@
     .card h1 { margin: 0; font-size: 50px; font-weight: 400; }
     .card .amp { margin: 1px 0 2px; font-size: 27px; }
     .card p { font-size: 12px; line-height: 1.45; }
-    .card .intro { margin: 22px 0 16px; letter-spacing: .06em; text-transform: uppercase; }
-    .card .date { margin-top: 16px; font-size: 22px; letter-spacing: .15em; }
-    .card .venue { margin-top: 12px; }
+    .card .intro { margin: 14px 0 10px; letter-spacing: .06em; text-transform: uppercase; }
+    .card .date { margin-top: 8px; font-size: 22px; letter-spacing: .15em; }
+    .card .venue { margin-top: 6px; }
     .card .venue strong { display: inline-block; margin-bottom: 7px; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; }
     .card .mairie { margin: 22px 0 16px; padding-top: 12px; border-top: 1px solid #78907866; font-size: 11px; line-height: 1.45; }
     .rsvp { display: inline-block; position: relative; z-index: 2; padding: 9px 17px; border: 1px solid #789078; border-radius: 999px; color: #3a5542; font-size: 10px; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; background: #fffaf0cc; transform: translateY(-14px); }
