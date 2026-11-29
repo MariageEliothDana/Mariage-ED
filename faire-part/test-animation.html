@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elioth &amp; Dana — Ouverture</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #f7f4ee; color: #3a5542; font-family: Georgia, serif; }
+    body { display: grid; place-items: center; }
+    .scene { width: min(100vw, 488px); height: 100vh; position: relative; overflow: hidden; background: #f7f4ee; }
+    .envelope { position: absolute; inset: 0; overflow: hidden; perspective: 1400px; transform-style: preserve-3d; background: #f7f3ec url('envelope-clean.png') center / cover no-repeat; }
+    .body-layer { position: absolute; inset: 0; z-index: 1; opacity: 0; background: url('envelope-body.png') center / cover no-repeat; transition: opacity .35s ease; }
+    .card { position: absolute; z-index: 2; inset: 2.5% 4%; padding: 44px 24px 36px; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; background: #fffaf0 url('scene-clean.jpg') 52% center / cover no-repeat; transform: translateY(104%) scale(.94); transform-origin: center bottom; transition: transform 1.35s 1.85s cubic-bezier(.2,.85,.25,1), box-shadow 1.2s 1.85s; box-shadow: 0 12px 24px #5f564522; }
+    .card-copy { position: relative; z-index: 2; width: min(100%, 310px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transform: translateY(-11%); }
+    .card > .card-copy { position: relative; z-index: 2; }
+    .card-foliage { position: absolute; z-index: 1; width: 45%; height: auto; pointer-events: none; user-select: none; }
+    .card-foliage.top-left { top: -2%; left: -2%; }
+    .card-foliage.top-right { top: -2%; right: -2%; }
+    .card-foliage.bottom-left { bottom: -2%; left: -2%; }
+    .card-foliage.bottom-right { right: -2%; bottom: -2%; }
+    .card h1 { margin: 0; font-size: 56px; font-weight: 400; }
+    .card .amp { margin: 1px 0 2px; font-size: 27px; }
+    .card p { font-size: 12px; line-height: 1.45; }
+    .card .intro { margin: 22px 0 16px; letter-spacing: .06em; text-transform: uppercase; }
+    .card .date { margin-top: 16px; font-size: 22px; letter-spacing: .15em; }
+    .card .venue { margin-top: 12px; }
+    .card .venue strong { display: inline-block; margin-bottom: 7px; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; }
+    .card .mairie { margin: 22px 0 16px; padding-top: 12px; border-top: 1px solid #78907866; font-size: 11px; line-height: 1.45; }
+    .rsvp { display: inline-block; position: relative; z-index: 2; padding: 9px 17px; border: 1px solid #789078; border-radius: 999px; color: #3a5542; font-size: 10px; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; background: #fffaf0cc; transform: translateY(-7px); }
+    .flap-stage { position: absolute; z-index: 6; inset: 0 0 auto; height: 54%; transform-origin: 50% 0; transform-style: preserve-3d; transition: transform 1.85s cubic-bezier(.22,.78,.2,1), opacity .45s ease 1.62s; pointer-events: none; }
+    .flap { position: absolute; inset: 0; height: 100%; background: url('envelope-clean.png') center top / 100% 185.2% no-repeat; clip-path: polygon(0 0, 100% 0, 50% 100%); backface-visibility: visible; }
+    .seal { position: absolute; z-index: 8; left: 50%; top: 54%; width: 104px; height: 104px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; color: #f5f5e9; font-family: Georgia, serif; font-size: 25px; line-height: 1; text-align: center; text-shadow: 0 1px 1px #4b5e4a88; background: radial-gradient(circle at 34% 25%, #bbc9a4 0, #a4b58f 25%, #879d78 58%, #6e8668 82%, #597054 100%); box-shadow: inset 4px 5px 7px #dce5c255, inset -6px -7px 10px #4d644d88, 0 7px 16px #4b55454d; clip-path: polygon(50% 0,61% 3%,72% 1%,81% 7%,91% 8%,94% 19%,101% 27%,97% 39%,102% 50%,97% 61%,99% 72%,92% 81%,90% 92%,79% 94%,70% 101%,59% 97%,50% 102%,40% 97%,29% 100%,21% 93%,10% 91%,8% 80%,1% 72%,4% 61%,0 50%,4% 39%,1% 28%,8% 19%,9% 9%,20% 7%,29% 1%,40% 3%); cursor: pointer; transform: translate(-50%, -50%); transition: top 1.85s cubic-bezier(.22,.78,.2,1), opacity .45s ease 1.62s; pointer-events: auto; }
+    .seal::before { content: ''; position: absolute; inset: 10px; border: 1px solid #dce6c688; border-radius: 50%; box-shadow: inset 0 0 0 2px #60775d66, 0 1px 1px #536a5288; pointer-events: none; }
+    .seal::after { content: ''; position: absolute; inset: 16px; border: 2px solid #5c735766; border-radius: 50%; box-shadow: inset 0 1px 1px #d8e2c455; pointer-events: none; }
+    .seal .initials { position: relative; z-index: 1; display: block; transform: translateY(-1px); letter-spacing: -.08em; }
+    .hint { position: absolute; z-index: 9; right: 0; bottom: 20px; left: 0; color: #6b756b; font-size: 11px; text-align: center; transition: opacity .35s ease; }
+    .open .body-layer { opacity: 1; }
+    .open .flap-stage { transform: rotateX(-110deg) translateZ(16px); opacity: 0; }
+    .open .seal { top: 12%; opacity: 0; }
+    .open .card { transform: translateY(0) scale(1); box-shadow: 0 22px 35px #5f564533; }
+    .open ~ .hint { opacity: 0; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <main class="scene">
+    <div class="envelope" id="envelope">
+      <div class="body-layer" aria-hidden="true"></div>
+      <article class="card">
+        <img class="card-foliage top-left" src="foliage-tl.webp" alt="">
+        <img class="card-foliage top-right" src="foliage-tr.webp" alt="">
+        <img class="card-foliage bottom-left" src="bush-left.webp" alt="">
+        <img class="card-foliage bottom-right" src="bush-right.webp" alt="">
+        <div class="card-copy">
+        <h1>Elioth</h1>
+        <div class="amp">&amp;</div>
+        <h1>Dana</h1>
+        <p class="intro">Nous avons le plaisir de vous inviter<br>à célébrer notre mariage à nos côtés.</p>
+        <p class="date"><strong>27.06.2027</strong></p>
+        <p class="venue"><strong>Auberge du Pêcheur</strong><br>Pontstraat 41<br>9831 Sint-Martens-Latem, Belgique</p>
+        <p class="mairie">La cérémonie à la mairie aura lieu séparément le vendredi 25 juin au matin, au Château Malou à Woluwe-Saint-Lambert.<br>L’horaire sera confirmé prochainement.</p>
+        <a class="rsvp" href="https://mariageeliothdana.github.io/Mariage-ED/?invite=direct">Confirmer ma présence</a>
+        </div>
+      </article>
+      <div class="flap-stage">
+        <div class="flap" aria-hidden="true"></div>
+      </div>
+      <button class="seal" id="seal" type="button" aria-label="Ouvrir l’invitation"><span class="initials">E&amp;D</span></button>
+    </div>
+    <p class="hint">Touchez le sceau pour ouvrir</p>
+  </main>
+  <script>
+    document.querySelector('#seal').addEventListener('click', () => document.querySelector('#envelope').classList.add('open'), { once: true });
+  </script>
+</body>
+</html>
