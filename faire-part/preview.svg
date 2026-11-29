@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="488" height="867" viewBox="0 0 488 867">
+  <image xlink:href="envelope-clean.png" width="488" height="867" preserveAspectRatio="xMidYMid slice"/>
+  <g transform="translate(244 468)">
+    <path d="M0-54 12-51 24-53 35-47 46-45 48-35 54-24 51-12 54 0 51 12 53 24 46 35 44 46 34 48 24 54 12 51 0 54-12 51-24 53-35 46-46 44-48 35-54 24-51 12-54 0-51-12-53-24-46-35-44-46-34-48-24-54-12-51Z" fill="#879d78" stroke="#6e8668" stroke-width="5"/>
+    <circle r="39" fill="none" stroke="#dce6c6" stroke-opacity=".55"/>
+    <circle r="33" fill="none" stroke="#5c7357" stroke-opacity=".45" stroke-width="2"/>
+    <text x="0" y="8" text-anchor="middle" fill="#f5f5e9" font-family="Georgia, serif" font-size="24" text-shadow="0 1px 1px #4b5e4a88">E&amp;D</text>
+  </g>
+</svg>
