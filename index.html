@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <title>Elioth &amp; Dana — Invitation</title>
-  <link rel="stylesheet" href="style.css?v=hero-center-2">
+  <link rel="stylesheet" href="style.css?v=questions-3">
   <style>
     .access-screen:before,.access-screen:after{display:none!important}
     .access-screen>.eyebrow,.access-screen>h1,.access-screen>.intro,.access-screen>.access-card{position:relative;z-index:6}
@@ -77,9 +77,9 @@
         <p class="eyebrow">Votre réponse</p>
         <h2>Confirmez votre présence</h2>
         <form id="rsvp-form" class="card rsvp-form">
-          <label for="name">Prénoms indiqués sur le faire-part *</label>
+          <label class="question-label" for="name"><span>1.</span> Prénoms indiqués sur le faire-part *</label>
           <input id="name" name="name" required placeholder="Ex : Rose et Clément">
-          <fieldset><legend>À quelle(s) partie(s) serez-vous présents ? *</legend>
+          <fieldset class="question-block"><legend class="question-label"><span>2.</span> À quelle(s) partie(s) serez-vous présents ? *</legend>
             <p class="event-label"><strong>Vendredi 25 juin — Mairie</strong></p>
             <label class="choice"><input type="radio" name="mairie" value="Présent(e) — mairie du vendredi 25 juin" required> Je serai présent(e)</label>
             <label class="choice"><input type="radio" name="mairie" value="Absent(e) — mairie du vendredi 25 juin"> Je ne serai pas présent(e)</label>
@@ -89,21 +89,21 @@
             <label class="choice"><input type="radio" name="domaine" value="Absent(e) — domaine du dimanche 27 juin"> Je ne serai pas présent(e)</label>
             <p class="muted">Cérémonie et réception à l’Auberge du Pêcheur</p>
           </fieldset>
-          <label for="guests">Nombre de personnes présentes</label>
+          <label class="question-label" for="guests"><span>3.</span> Nombre de personnes présentes</label>
           <p class="small-note">Nous souhaitons que cette célébration soit réservée aux adultes. Les enfants, que nous aimons beaucoup, resteront exceptionnellement à la maison afin que leurs parents puissent profiter pleinement de cette belle journée.</p>
           <select id="guests" name="guests"><option value="1">1 personne</option><option value="2">2 personnes</option></select>
           <label for="diet">Régime alimentaire ou allergies</label>
           <p class="small-note">Le menu sera sans viande, avec du poisson. Pour les personnes mangeant strictement casher, un menu spécial vous sera réservé. Merci de nous indiquer toute allergie ou autre régime particulier. <strong>Merci de cocher ce qui vous concerne.</strong></p>
-          <fieldset>
-            <legend>Régime alimentaire</legend>
+          <fieldset class="question-block">
+            <legend class="question-label"><span>4.</span> Régime alimentaire</legend>
             <label class="choice"><input type="radio" name="dietType" value="Menu prévu avec poisson" required> Menu prévu avec poisson</label>
             <label class="choice"><input type="radio" name="dietType" value="Menu végétarien sans poisson"> Je souhaite un menu végétarien (sans poisson)</label>
             <label class="choice"><input type="radio" name="dietType" value="Menu casher"> Je mange strictement casher</label>
           </fieldset>
           <textarea id="diet" name="diet" rows="3" placeholder="Allergie ou régime particulier…"></textarea>
-          <label for="room">Souhaitez-vous une chambre ?</label>
+          <label class="question-label" for="room"><span>5.</span> Souhaitez-vous une chambre ?</label>
           <select id="room" name="room"><option>Non merci</option><option>Oui — chambre simple (140 €)</option><option>Oui — chambre double (160 €)</option><option>Je souhaite être recontacté(e)</option></select>
-          <label for="message">Un petit mot pour nous <span class="muted">(facultatif)</span></label>
+          <label class="question-label" for="message"><span>6.</span> Un petit mot pour nous <span class="muted">(facultatif)</span></label>
           <textarea id="message" name="message" rows="3"></textarea>
           <p class="small-note">Merci de répondre avant le <strong>31 mars 2027</strong>.</p>
           <button type="submit">Envoyer ma réponse</button>
