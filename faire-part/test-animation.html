@@ -24,6 +24,7 @@
     .card::before { display: none; }
     .card-copy { position: relative; z-index: 4; width: min(100%, 340px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #3a5542; transform: translateY(-10%); }
     .card > .card-copy { position: relative; z-index: 2; }
+    .names { display: flex; flex-direction: column; align-items: center; }
     .card-foliage { display: none; }
     .card-foliage.top-left { top: -2%; left: -2%; }
     .card-foliage.top-right { top: -2%; right: -2%; }
@@ -53,6 +54,7 @@
     .open ~ .hint { opacity: 0; pointer-events: none; }
     @media (max-width: 600px) {
       .card-copy { width: min(100%, 330px); transform: translateY(-14%) scale(.9); transform-origin: center center; }
+      .names { transform: translateY(8px); }
       .card h1 { font-size: 46px; }
       .card p { font-size: 11.5px; line-height: 1.5; }
       .card .intro { max-width: 300px; margin: 7px 0 5px; font-size: 11px; line-height: 1.35; }
@@ -74,9 +76,11 @@
         <img class="card-foliage bottom-left" src="bush-left.webp" alt="">
         <img class="card-foliage bottom-right" src="bush-right.webp" alt="">
         <div class="card-copy">
-        <h1>Elioth</h1>
-        <div class="amp">&amp;</div>
-        <h1>Dana</h1>
+        <div class="names">
+          <h1>Elioth</h1>
+          <div class="amp">&amp;</div>
+          <h1>Dana</h1>
+        </div>
         <p class="intro">ONT LE PLAISIR DE VOUS INVITER À CÉLÉBRER LEUR MARIAGE À LEURS CÔTÉS</p>
         <p class="date"><span class="weekday">DIMANCHE</span><strong>27.06.2027</strong></p>
         <p class="venue"><strong>Auberge du Pêcheur</strong><br>Sint-Martens-Latem, Belgique</p>
