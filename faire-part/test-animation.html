@@ -110,6 +110,11 @@
       envelope.classList.add('open');
       startMusic();
     }, { once: true });
+    const pauseMusicWhenHidden = () => {
+      if (document.hidden) music.pause();
+    };
+    document.addEventListener('visibilitychange', pauseMusicWhenHidden);
+    window.addEventListener('pagehide', () => music.pause());
   </script>
 </body>
 </html>
