@@ -102,7 +102,7 @@
     const music = document.querySelector('#invitation-music');
     const startMusic = () => {
       music.load();
-      music.currentTime = 6;
+      music.currentTime = 1;
       music.play().catch(() => {});
     };
     seal.addEventListener('click', startMusic, { once: true });
