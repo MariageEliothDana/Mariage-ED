@@ -80,7 +80,7 @@
         <p class="eyebrow">Votre réponse</p>
         <h2>Confirmez votre présence</h2>
         <form id="rsvp-form" class="card rsvp-form">
-          <label class="question-label" for="name"><span>1.</span> Prénoms indiqués sur le faire-part *</label>
+          <label class="question-label" for="name"><span>1.</span> Prénoms *</label>
           <input id="name" name="name" required placeholder="Ex : Rose et Clément">
           <fieldset class="question-block"><legend class="question-label"><span>2.</span> À quelle(s) partie(s) serez-vous présents ? *</legend>
             <p class="event-label"><strong>Vendredi 25 juin — Cérémonie civile</strong></p>
@@ -96,16 +96,14 @@
           <p class="small-note">Nous souhaitons que cette célébration soit réservée aux adultes. Les enfants, que nous aimons beaucoup, resteront exceptionnellement à la maison afin que leurs parents puissent profiter pleinement de cette belle journée.</p>
           <select id="guests" name="guests"><option value="1">1 personne</option><option value="2">2 personnes</option></select>
           <label for="diet">Régime alimentaire ou allergies</label>
-          <p class="small-note">Le menu sera sans viande, avec du poisson. Pour les personnes mangeant strictement casher, un menu spécial vous sera réservé. Merci de nous indiquer toute allergie ou autre régime particulier. <strong>Merci de cocher ce qui vous concerne.</strong></p>
+          <p class="small-note">Le menu sera sans viande, avec du poisson. Merci de nous indiquer toute allergie ou autre régime particulier. <strong>Merci de cocher ce qui vous concerne.</strong></p>
           <fieldset class="question-block">
-            <legend class="question-label"><span>4.</span> Régime alimentaire</legend>
+            <legend class="question-label"><span>4.</span> Menu — Régime alimentaire</legend>
             <label class="choice"><input type="radio" name="dietType" value="Menu prévu avec poisson" required> Menu prévu avec poisson</label>
-            <label class="choice"><input type="radio" name="dietType" value="Menu végétarien sans poisson"> Je souhaite un menu végétarien (sans poisson)</label>
-            <label class="choice"><input type="radio" name="dietType" value="Menu casher"> Je mange strictement casher</label>
           </fieldset>
           <textarea id="diet" name="diet" rows="3" placeholder="Allergie ou régime particulier…"></textarea>
           <label class="question-label" for="room"><span>5.</span> Souhaitez-vous une chambre ?</label>
-          <select id="room" name="room"><option>Non merci</option><option>Oui — chambre simple (140 €)</option><option>Oui — chambre double (160 €)</option><option>Je souhaite être recontacté(e)</option></select>
+          <select id="room" name="room"><option>Non merci</option><option>Oui — chambre simple (140 €)</option><option>Oui — chambre double (160 €)</option></select>
           <label class="question-label" for="message"><span>6.</span> Un petit mot pour nous <span class="muted">(facultatif)</span></label>
           <textarea id="message" name="message" rows="3"></textarea>
           <p class="small-note">Merci de répondre avant le <strong>31 mars 2027</strong>.</p>
@@ -120,6 +118,6 @@
     </section>
   </main>
   <div id="transition-wash" aria-hidden="true"></div>
-  <script src="script.js?v=direct-access"></script>
+  <script src="script.js?v=form-update-12"></script>
 </body>
 </html>
