@@ -94,9 +94,15 @@
       <button class="seal" id="seal" type="button" aria-label="Ouvrir l’invitation"><span class="initials">E&amp;D</span></button>
     </div>
     <p class="hint">Appuyez sur le sceau pour ouvrir l’enveloppe</p>
+    <audio id="invitation-music" preload="auto" src="one-more-light.mp3"></audio>
   </main>
   <script>
-    document.querySelector('#envelope').addEventListener('click', () => document.querySelector('#envelope').classList.add('open'), { once: true });
+    const envelope = document.querySelector('#envelope');
+    const music = document.querySelector('#invitation-music');
+    envelope.addEventListener('click', () => {
+      envelope.classList.add('open');
+      music.play().catch(() => {});
+    }, { once: true });
   </script>
 </body>
 </html>
