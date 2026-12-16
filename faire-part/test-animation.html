@@ -21,7 +21,7 @@
     .envelope { position: absolute; inset: 0; overflow: hidden; perspective: 1400px; transform-style: preserve-3d; background: #f7f3ec url('envelope-clean.png') center / cover no-repeat; }
     .body-layer { position: absolute; inset: 0; z-index: 1; opacity: 0; background: url('envelope-body.png') center / cover no-repeat; transition: opacity .35s ease; }
     .card { position: absolute; z-index: 2; inset: 2.5% 4%; padding: 44px 24px 36px; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; background: #fffaf0; transform: translateY(104%) scale(.94); transform-origin: center bottom; transition: transform 1.35s 1.85s cubic-bezier(.2,.85,.25,1), box-shadow 1.2s 1.85s; box-shadow: 0 12px 24px #5f564522; }
-    .card::before { content: ''; position: absolute; z-index: 0; right: 0; bottom: 0; left: 0; height: 27%; background: #fffaf0 url('chateau-malou-scene.png') center / 100% 100% no-repeat; }
+    .card::before { content: ''; position: absolute; z-index: 0; right: 0; bottom: 0; left: 0; height: 26%; background: #fffaf0 url('chateau-malou-scene.png') center / 100% 100% no-repeat; }
     .card-copy { position: relative; z-index: 4; width: min(100%, 310px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #3a5542; transform: translateY(-8%); }
     .card > .card-copy { position: relative; z-index: 2; }
     .card-foliage { position: absolute; z-index: 1; width: 45%; height: auto; pointer-events: none; user-select: none; }
@@ -52,7 +52,7 @@
     .open .card { transform: translateY(0) scale(1); box-shadow: 0 22px 35px #5f564533; }
     .open ~ .hint { opacity: 0; pointer-events: none; }
     @media (max-width: 600px) {
-      .card-copy { width: min(100%, 300px); transform: translateY(-16%) scale(.88); transform-origin: center center; }
+      .card-copy { width: min(100%, 300px); transform: translateY(-11%) scale(.88); transform-origin: center center; }
       .card h1 { font-size: 46px; }
       .card p { font-size: 11.5px; line-height: 1.5; }
       .card .intro { margin: 10px 0 7px; }
