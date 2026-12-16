@@ -95,12 +95,13 @@
           <label class="question-label" for="guests"><span>3.</span> Nombre de personnes présentes</label>
           <p class="small-note">Nous souhaitons que cette célébration soit réservée aux adultes. Les enfants, que nous aimons beaucoup, resteront exceptionnellement à la maison afin que leurs parents puissent profiter pleinement de cette belle journée.</p>
           <select id="guests" name="guests"><option value="1">1 personne</option><option value="2">2 personnes</option></select>
-          <label for="diet">Régime alimentaire ou allergies</label>
-          <p class="small-note">Le menu sera sans viande, avec du poisson. Merci de nous indiquer toute allergie ou autre régime particulier. <strong>Merci de cocher ce qui vous concerne.</strong></p>
           <fieldset class="question-block">
             <legend class="question-label"><span>4.</span> Menu — Régime alimentaire</legend>
+            <p class="small-note">Le menu sera sans viande, avec du poisson. Merci de nous indiquer toute allergie ou autre régime particulier. <strong>Merci de cocher ce qui vous concerne.</strong></p>
             <label class="choice"><input type="radio" name="dietType" value="Menu prévu avec poisson" required> Menu prévu avec poisson</label>
+            <label class="choice"><input type="radio" name="dietType" value="Menu végétarien sans poisson"> Je souhaite un menu végétarien (sans poisson)</label>
           </fieldset>
+          <label for="diet">Allergies ou autre régime particulier</label>
           <textarea id="diet" name="diet" rows="3" placeholder="Allergie ou régime particulier…"></textarea>
           <label class="question-label" for="room"><span>5.</span> Souhaitez-vous une chambre ?</label>
           <select id="room" name="room"><option>Non merci</option><option>Oui — chambre simple (140 €)</option><option>Oui — chambre double (160 €)</option></select>
