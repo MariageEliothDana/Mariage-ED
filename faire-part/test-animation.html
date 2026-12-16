@@ -22,7 +22,7 @@
     .body-layer { position: absolute; inset: 0; z-index: 1; opacity: 0; background: url('envelope-body.png') center / cover no-repeat; transition: opacity .35s ease; }
     .card { position: absolute; z-index: 2; inset: 2.5% 4%; padding: 44px 24px 36px; overflow: hidden; display: flex; align-items: center; justify-content: center; text-align: center; background: #fffaf0 url('fond-exact-hd.png') center / 100% 100% no-repeat; transform: translateY(104%) scale(.94); transform-origin: center bottom; transition: transform 1.35s 1.85s cubic-bezier(.2,.85,.25,1), box-shadow 1.2s 1.85s; box-shadow: 0 12px 24px #5f564522; }
     .card::before { display: none; }
-    .card-copy { position: relative; z-index: 4; width: min(100%, 310px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #3a5542; transform: translateY(-8%); }
+    .card-copy { position: relative; z-index: 4; width: min(100%, 340px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #3a5542; transform: translateY(-8%); }
     .card > .card-copy { position: relative; z-index: 2; }
     .card-foliage { display: none; }
     .card-foliage.top-left { top: -2%; left: -2%; }
@@ -32,12 +32,12 @@
     .card h1 { margin: 0; font-family: "Great Vibes", "Segoe Script", "Snell Roundhand", "Brush Script MT", cursive; font-size: 58px; font-weight: 400; letter-spacing: 0; }
     .card .amp { margin: -3px 0 -2px; font-size: 27px; }
     .card p { font-size: 13.5px; line-height: 1.5; }
-    .card .intro { margin: 14px 0 10px; letter-spacing: .06em; text-transform: uppercase; }
+    .card .intro { max-width: 330px; margin: 14px 0 10px; letter-spacing: 0; text-transform: none; }
     .card .date { margin: 16px 0 14px; font-size: 22px; line-height: 1.1; letter-spacing: .15em; }
     .card .date .weekday { display: block; margin-bottom: 3px; font-family: Georgia, serif; font-size: 15px; font-weight: 400; line-height: 1; letter-spacing: .1em; text-transform: none; }
     .card .venue { margin-top: 9px; line-height: 1.35; }
     .card .venue strong { display: inline-block; margin-bottom: 5px; font-size: inherit; font-weight: 700; letter-spacing: normal; text-transform: none; }
-    .card .mairie { position: relative; z-index: 5; margin: 22px 0 16px; padding: 12px 10px 8px; border-top: 1px solid #78907866; background: #fffaf0; font-size: 12.5px; line-height: 1.5; }
+    .card .mairie { position: relative; z-index: 5; width: min(100%, 340px); margin: 22px 0 16px; padding: 12px 10px 8px; border-top: 1px solid #78907866; background: #fffaf0; font-size: 11.5px; line-height: 1.42; }
     .rsvp { display: inline-block; position: relative; z-index: 2; margin-top: 9px; padding: 9px 17px; border: 1px solid #789078; border-radius: 999px; color: #3a5542; font-size: 11px; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; background: #fffaf0cc; transform: translateY(-8px); }
     .flap-stage { position: absolute; z-index: 6; inset: 0 0 auto; height: 54%; transform-origin: 50% 0; transform-style: preserve-3d; transition: transform 1.85s cubic-bezier(.22,.78,.2,1), opacity .45s ease 1.62s; pointer-events: none; }
     .flap { position: absolute; inset: 0; height: 100%; background: url('envelope-clean.png') center top / 100% 185.2% no-repeat; clip-path: polygon(0 0, 100% 0, 50% 100%); backface-visibility: visible; }
@@ -52,14 +52,14 @@
     .open .card { transform: translateY(0) scale(1); box-shadow: 0 22px 35px #5f564533; }
     .open ~ .hint { opacity: 0; pointer-events: none; }
     @media (max-width: 600px) {
-      .card-copy { width: min(100%, 300px); transform: translateY(-11%) scale(.88); transform-origin: center center; }
+      .card-copy { width: min(100%, 330px); transform: translateY(-11%) scale(.9); transform-origin: center center; }
       .card h1 { font-size: 46px; }
       .card p { font-size: 11.5px; line-height: 1.5; }
-      .card .intro { margin: 10px 0 7px; }
+      .card .intro { max-width: 300px; margin: 10px 0 7px; font-size: 11px; line-height: 1.35; }
       .card .date { margin: 13px 0 12px; font-size: 23px; }
       .card .date .weekday { font-size: 13px; }
       .card .venue { margin-top: 9px; font-size: 14px; line-height: 1.35; }
-      .card .mairie { margin: 20px 0 10px; padding-top: 9px; font-size: 10.5px; }
+      .card .mairie { width: min(100%, 320px); margin: 18px 0 9px; padding: 9px 6px 6px; font-size: 9.5px; line-height: 1.35; }
       .rsvp { font-size: 12px; padding: 9px 16px; transform: translateY(0); }
     }
   </style>
@@ -77,7 +77,7 @@
         <h1>Elioth</h1>
         <div class="amp">&amp;</div>
         <h1>Dana</h1>
-        <p class="intro">Ont le plaisir de vous inviter<br>à célébrer notre mariage à nos côtés.</p>
+        <p class="intro">ont le plaisir de vous inviter à célébrer leur mariage à leurs côtés</p>
         <p class="date"><span class="weekday">DIMANCHE</span><strong>27.06.2027</strong></p>
         <p class="venue"><strong>Auberge du Pêcheur</strong><br>Pontstraat 41<br>9831 Sint-Martens-Latem, Belgique</p>
         <a class="rsvp" href="https://mariageeliothdana.github.io/Mariage-ED/?invite=direct">Confirmer ma présence</a>
