@@ -13,11 +13,6 @@ if (directInvite) {
   window.scrollTo(0, 0);
 }
 
-function countGuests(value) {
-  const names = value.trim().split(/\s*(?:&|,|\bet\b)\s*|\s+/i).filter(Boolean);
-  return Math.max(1, names.length);
-}
-
 document.querySelector('#access-form').addEventListener('submit', (event) => {
   event.preventDefault();
   const input = document.querySelector('#access-code');
@@ -49,10 +44,9 @@ document.querySelector('#rsvp-form').addEventListener('submit', async (event) =>
   event.preventDefault();
   const form = new FormData(event.currentTarget);
   const response = Object.fromEntries(form.entries());
-  const nombre = countGuests(response.name);
-  const payload = { prenoms: response.name, mairie: response.mairie, domaine: response.domaine, nombre, regime: response.dietType, allergies: response.diet, chambre: response.room, message: response.message };
+  const payload = { prenoms: response.name, mairie: response.mairie, domaine: response.domaine, nombre: 1, regime: response.dietType, allergies: response.diet, chambre: response.room, message: response.message };
   const responses = JSON.parse(localStorage.getItem('wedding-demo-responses') || '[]');
-  responses.push({...response, nombre, submittedAt: new Date().toISOString()});
+  responses.push({...response, nombre: 1, submittedAt: new Date().toISOString()});
   localStorage.setItem('wedding-demo-responses', JSON.stringify(responses));
   const success = document.querySelector('#success');
   try {
