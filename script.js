@@ -3,8 +3,6 @@ const access = document.querySelector('#access');
 const invitation = document.querySelector('#invitation');
 const transitionWash = document.querySelector('#transition-wash');
 const nameInput = document.querySelector('#name');
-const guestsSelect = document.querySelector('#guests');
-const singleGuestOnly = ['valentine', 'jason'];
 const RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxB6T3lYpNpCChRQTH6WmZkPDwRJQ55hYIRXYocWJiMAWKDlmouvk2H5vALGyFp3sUq/exec';
 const directInvite = new URLSearchParams(window.location.search).get('invite') === 'direct';
 
@@ -15,17 +13,10 @@ if (directInvite) {
   window.scrollTo(0, 0);
 }
 
-function updateGuestOptions() {
-  const names = nameInput.value.toLocaleLowerCase('fr-FR');
-  const onlyOne = singleGuestOnly.some((name) => names.includes(name));
-  const twoOption = guestsSelect.querySelector('option[value="2"]');
-  twoOption.hidden = onlyOne;
-  twoOption.disabled = onlyOne;
-  if (onlyOne) guestsSelect.value = '1';
+function countGuests(value) {
+  const names = value.trim().split(/\s*(?:&|,|\bet\b)\s*|\s+/i).filter(Boolean);
+  return Math.max(1, names.length);
 }
-
-nameInput.addEventListener('input', updateGuestOptions);
-updateGuestOptions();
 
 document.querySelector('#access-form').addEventListener('submit', (event) => {
   event.preventDefault();
@@ -58,9 +49,10 @@ document.querySelector('#rsvp-form').addEventListener('submit', async (event) =>
   event.preventDefault();
   const form = new FormData(event.currentTarget);
   const response = Object.fromEntries(form.entries());
-  const payload = { prenoms: response.name, mairie: response.mairie, domaine: response.domaine, nombre: response.guests, regime: response.dietType, allergies: response.diet, chambre: response.room, message: response.message };
+  const nombre = countGuests(response.name);
+  const payload = { prenoms: response.name, mairie: response.mairie, domaine: response.domaine, nombre, regime: response.dietType, allergies: response.diet, chambre: response.room, message: response.message };
   const responses = JSON.parse(localStorage.getItem('wedding-demo-responses') || '[]');
-  responses.push({...response, submittedAt: new Date().toISOString()});
+  responses.push({...response, nombre, submittedAt: new Date().toISOString()});
   localStorage.setItem('wedding-demo-responses', JSON.stringify(responses));
   const success = document.querySelector('#success');
   try {
