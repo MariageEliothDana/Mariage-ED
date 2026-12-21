@@ -13,6 +13,21 @@ if (directInvite) {
   window.scrollTo(0, 0);
 }
 
+const revealItems = document.querySelectorAll('.reveal-on-scroll');
+if ('IntersectionObserver' in window) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  revealItems.forEach((item) => revealObserver.observe(item));
+} else {
+  revealItems.forEach((item) => item.classList.add('is-visible'));
+}
+
 document.querySelector('#access-form').addEventListener('submit', (event) => {
   event.preventDefault();
   const input = document.querySelector('#access-code');

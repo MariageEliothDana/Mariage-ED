@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=hero-layout-11">
+  <link rel="stylesheet" href="style.css?v=progressive-layout-12">
   <style>
     .access-screen:before,.access-screen:after{display:none!important}
     .access-screen>.eyebrow,.access-screen>h1,.access-screen>.intro,.access-screen>.access-card{position:relative;z-index:6}
@@ -54,7 +54,7 @@
         <p class="eyebrow">Deux rendez-vous à retenir</p>
         <h2>Juin 2027</h2>
         <div class="dates-layout">
-          <div class="calendar-card" aria-label="Calendrier de juin 2027">
+          <div class="calendar-card reveal-on-scroll" aria-label="Calendrier de juin 2027">
             <div class="calendar-month">Juin <span>2027</span></div>
             <div class="calendar-weekdays"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
             <div class="calendar-grid">
@@ -67,7 +67,7 @@
             <div class="calendar-legend"><span><i class="legend-civil">25</i> Cérémonie civile</span><span><i class="legend-main">27</i> La célébration</span></div>
           </div>
           <div class="date-events">
-            <article class="date-event civil-event">
+            <article class="date-event civil-event reveal-on-scroll reveal-delay-1">
               <p class="eyebrow">Vendredi 25 juin · 10h45</p>
               <h3>Cérémonie civile</h3>
               <p>Au Château Malou à Woluwe-Saint-Lambert, suivie d’un verre.</p>
@@ -75,7 +75,7 @@
               <a class="map-link" href="https://share.google/L8wNcE1uBUef9utHh" target="_blank" rel="noreferrer">Voir l’itinéraire sur Google Maps</a>
               <div class="date-art civil-art" aria-label="Illustration du Château Malou" role="img"><svg viewBox="0 0 120 70" aria-hidden="true"><path d="M10 58h100M18 55V31h84v24M13 31h94L60 15 13 31Zm12 0v-6m17 6v-6m18 6v-6m18 6v-6m17 6v-6M54 55V40h12v15M56 15h8M60 9v6"/><path d="M22 55h76"/></svg></div>
             </article>
-            <article class="date-event main-event">
+            <article class="date-event main-event reveal-on-scroll reveal-delay-2">
               <p class="eyebrow">Dimanche 27 juin</p>
               <h3>La célébration</h3>
               <p>Notre célébration à l’Auberge du Pêcheur.</p>
@@ -87,9 +87,9 @@
         </div>
       </section>
 
-      <section class="content program">
-        <p class="eyebrow">Dimanche 27 juin</p>
-        <h2>Le déroulé de la journée</h2>
+      <section class="content program reveal-on-scroll">
+        <h2>Dimanche 27 juin</h2>
+        <p class="eyebrow program-subtitle">Le déroulé de la journée</p>
         <div class="timeline">
           <div class="timeline-item"><strong>15h00 — Échange des vœux</strong></div>
           <div class="timeline-item"><strong>16h00 — Vin d’honneur</strong></div>
@@ -98,8 +98,8 @@
         </div>
       </section>
 
-      <section class="content accommodation">
-        <p class="eyebrow">Dormir sur place</p>
+      <section class="content accommodation reveal-on-scroll reveal-delay-1">
+        <p class="eyebrow">Dimanche 27 juin · Au domaine</p>
         <h2>Hébergement</h2>
         <p>Certaines chambres sont pré-réservées pour nos invités. Si vous souhaitez en bénéficier, merci de nous le signaler directement : nous nous chargerons de la réservation auprès de l’Auberge du Pêcheur. Nous vous remercions de ne pas réserver vous-même sur le site.</p>
         <p><strong>Chambre simple : 140 €</strong><br><strong>Chambre double : 160 €</strong></p>
@@ -112,8 +112,8 @@
         <h2>Confirmez votre présence</h2>
         <p class="form-note"><strong>Merci de remplir un formulaire par personne invitée.</strong><br>Si vous venez à deux, remplissez chacun votre propre formulaire.</p>
         <form id="rsvp-form" class="card rsvp-form">
-          <label class="question-label" for="name"><span>1.</span> Prénom de la personne présente (ex. : Rose) *</label>
-          <input id="name" name="name" required placeholder="Rose">
+          <label class="question-label" for="name"><span>1.</span> Votre prénom *</label>
+          <input id="name" name="name" required>
           <p class="small-note">Nous souhaitons que cette célébration soit réservée aux adultes. Les enfants, que nous aimons beaucoup, resteront exceptionnellement à la maison afin que leurs parents puissent profiter pleinement de cette belle journée.</p>
           <fieldset class="question-block"><legend class="question-label"><span>2.</span> À quelle(s) partie(s) serez-vous présents ? *</legend>
             <p class="event-label"><strong>Vendredi 25 juin — Cérémonie civile</strong></p>
@@ -148,6 +148,6 @@
     </section>
   </main>
   <div id="transition-wash" aria-hidden="true"></div>
-  <script src="script.js?v=form-update-13"></script>
+  <script src="script.js?v=form-update-14"></script>
 </body>
 </html>
