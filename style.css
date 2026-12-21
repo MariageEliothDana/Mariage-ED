@@ -52,3 +52,11 @@
 .reveal-enabled .reveal-on-scroll.is-visible{
   filter:none
 }
+
+/* Les adresses restent propres, sans ligne décorative sous le texte. */
+.date-event p:nth-of-type(3),
+.date-event p:nth-of-type(3) strong{
+  border:0!important;
+  box-shadow:none!important;
+  text-decoration:none!important;
+}
