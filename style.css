@@ -112,11 +112,11 @@
 }
 .calendar-grid .main-date{
   border:2px solid #b98c78!important;
-  box-shadow:none!important;
+  box-shadow:0 0 0 4px #f3ece3,0 0 0 7px rgba(185,140,120,.2)!important;
 }
 .calendar-legend .legend-main{
   border:1.5px solid #b98c78!important;
-  box-shadow:none!important;
+  box-shadow:0 0 0 3px #f3ece3,0 0 0 5px rgba(185,140,120,.2)!important;
 }
 .date-event.main-event{
   background:var(--white)!important;
