@@ -60,3 +60,43 @@
   box-shadow:none!important;
   text-decoration:none!important;
 }
+
+/* Flèche fine et élégante, toujours juste sous le bouton sur mobile. */
+.hero-actions{display:contents}
+.scroll-cue{
+  text-shadow:none;
+  filter:none;
+  font-family:Georgia,'Times New Roman',serif;
+  font-weight:400;
+  animation:scroll-cue-soft 2.4s ease-in-out infinite;
+}
+@keyframes scroll-cue-soft{0%,100%{opacity:.72;transform:translateY(0)}50%{opacity:1;transform:translateY(5px)}}
+@media(max-width:700px){
+  .hero-actions{
+    position:absolute;
+    left:50%;
+    bottom:10px;
+    transform:translateX(-50%);
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:.4rem;
+    z-index:4
+  }
+  .hero-actions .button{
+    position:relative!important;
+    left:auto!important;
+    bottom:auto!important;
+    transform:none!important;
+    margin:0!important
+  }
+  .hero-actions .scroll-cue{
+    position:relative!important;
+    left:auto!important;
+    bottom:auto!important;
+    transform:none!important;
+    margin:0!important;
+    font-size:2rem
+  }
+}
