@@ -39,3 +39,7 @@
 .calendar-grid .main-date{background:transparent;color:var(--sage-dark);border:2px solid var(--sage-dark);box-shadow:0 0 0 4px var(--sage-light),0 0 0 7px rgba(113,130,113,.18)}
 @media(max-width:700px){.hero{position:relative}.hero .button{position:absolute!important;left:50%;bottom:58px!important;transform:translateX(-50%)!important;margin:0!important}.hero .scroll-cue{position:absolute;left:50%;bottom:12px;margin:0;transform:translateX(-50%)}}
 .calendar-legend .legend-main{background:transparent;color:var(--sage-dark);border:1.5px solid var(--sage-dark);box-shadow:0 0 0 3px var(--sage-light),0 0 0 5px rgba(113,130,113,.18)}
+.reveal-enabled .reveal-on-scroll{opacity:0;transform:translateY(30px) scale(.985);filter:blur(2px);transition:opacity 1.25s ease,transform 1.25s cubic-bezier(.22,1,.36,1),filter 1.25s ease}
+.reveal-enabled .reveal-on-scroll.is-visible{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+.reveal-delay-1{transition-delay:.35s}.reveal-delay-2{transition-delay:.7s}
+@media(prefers-reduced-motion:reduce){.reveal-enabled .reveal-on-scroll{opacity:1;transform:none;filter:none;transition:none}}
