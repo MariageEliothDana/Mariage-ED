@@ -34,3 +34,4 @@
 /* Apparition douce, façon présentation PowerPoint */
 .reveal-enabled .reveal-on-scroll{opacity:0;transform:translateY(18px);clip-path:none;transition:opacity .8s ease,transform .8s ease}
 .reveal-enabled .reveal-on-scroll.is-visible{opacity:1;transform:translateY(0);clip-path:none}
+@media(max-width:700px){.hero .button{bottom:48px}.scroll-cue{bottom:7px}}
