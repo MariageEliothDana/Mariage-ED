@@ -120,5 +120,6 @@
 }
 .date-event.main-event{
   background:var(--white)!important;
-  border:2px solid #b98c78!important;
+  border:5px solid #b98c78!important;
+  box-shadow:0 0 0 4px rgba(185,140,120,.16),0 12px 35px #44534612!important;
 }
