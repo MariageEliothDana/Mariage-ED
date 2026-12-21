@@ -36,3 +36,4 @@
 .reveal-enabled .reveal-on-scroll.is-visible{opacity:1;transform:translateY(0);clip-path:none}
 @media(max-width:700px){.hero .button{bottom:48px}.scroll-cue{bottom:7px}}
 @media(max-width:700px){.hero .button{position:relative!important;left:auto;bottom:auto!important;transform:none!important;margin:1.15rem auto 0!important}.hero .scroll-cue{position:relative;left:auto;bottom:auto;margin:.65rem auto 0;transform:none}}
+.calendar-grid .main-date{background:transparent;color:var(--sage-dark);border:2px solid var(--sage-dark);box-shadow:0 0 0 4px var(--sage-light),0 0 0 7px rgba(113,130,113,.18)}
