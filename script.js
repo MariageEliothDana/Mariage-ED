@@ -5,6 +5,7 @@ const transitionWash = document.querySelector('#transition-wash');
 const nameInput = document.querySelector('#name');
 const RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxB6T3lYpNpCChRQTH6WmZkPDwRJQ55hYIRXYocWJiMAWKDlmouvk2H5vALGyFp3sUq/exec';
 const directInvite = new URLSearchParams(window.location.search).get('invite') === 'direct';
+document.documentElement.classList.add('reveal-enabled');
 
 if (directInvite) {
   access.classList.add('hidden');

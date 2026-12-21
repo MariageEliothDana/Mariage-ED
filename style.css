@@ -27,3 +27,10 @@
 .reveal-delay-1{transition-delay:.16s}.reveal-delay-2{transition-delay:.32s}
 @media(prefers-reduced-motion:reduce){.reveal-on-scroll{opacity:1;transform:none;clip-path:none;transition:none}}
 .date-event h3{text-align:left}
+.reveal-on-scroll{opacity:1;transform:none;clip-path:none;transition:none}
+.reveal-enabled .reveal-on-scroll{opacity:0;transform:translateY(18px);clip-path:inset(0 100% 0 0);transition:opacity .72s ease,transform .72s ease,clip-path .95s cubic-bezier(.77,0,.18,1)}
+.reveal-enabled .reveal-on-scroll.is-visible{opacity:1;transform:none;clip-path:inset(0)}
+@media(prefers-reduced-motion:reduce){.reveal-enabled .reveal-on-scroll{opacity:1;transform:none;clip-path:none;transition:none}}
+/* Apparition douce, façon présentation PowerPoint */
+.reveal-enabled .reveal-on-scroll{opacity:0;transform:translateY(18px);clip-path:none;transition:opacity .8s ease,transform .8s ease}
+.reveal-enabled .reveal-on-scroll.is-visible{opacity:1;transform:translateY(0);clip-path:none}
