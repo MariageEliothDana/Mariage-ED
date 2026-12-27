@@ -71,7 +71,30 @@
 .rsvp-form > .question-block{
   border-top:1px solid #e4e6df;
   border-bottom:0;
-  padding-top:1rem;
+  padding-top:.75rem;
+  margin:.25rem 0 .4rem;
+}
+.rsvp-form{
+  gap:.35rem;
+}
+.rsvp-form > .question-label{
+  margin-top:.65rem;
+}
+.rsvp-form > .question-label:not(:first-child){
+  padding-top:.75rem;
+}
+.rsvp-form > .error{
+  min-height:0;
+  margin:0;
+  line-height:1.3;
+}
+.rsvp-form > .small-note{
+  margin:.35rem 0 .4rem;
+}
+.rsvp-form > input,
+.rsvp-form > select,
+.rsvp-form > textarea{
+  margin-bottom:.25rem;
 }
 
 /* Flèche fine et élégante, toujours juste sous le bouton sur mobile. */
