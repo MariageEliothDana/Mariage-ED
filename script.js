@@ -9,6 +9,33 @@ const RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycby1N7QyWqPKtiUSU9
 const directInvite = new URLSearchParams(window.location.search).get('invite') === 'direct';
 document.documentElement.classList.add('reveal-enabled');
 
+function sendRsvpThroughForm(payload) {
+  return new Promise((resolve, reject) => {
+    try {
+      const transport = document.createElement('form');
+      transport.method = 'POST';
+      transport.action = RSVP_ENDPOINT;
+      transport.target = 'rsvp-submit-frame';
+      transport.style.display = 'none';
+
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = 'payload';
+      input.value = JSON.stringify(payload);
+      transport.appendChild(input);
+      document.body.appendChild(transport);
+      HTMLFormElement.prototype.submit.call(transport);
+
+      window.setTimeout(() => {
+        transport.remove();
+        resolve();
+      }, 1200);
+    } catch (error) {
+      reject(error);
+    }
+  });
+}
+
 if (directInvite) {
   access.classList.add('hidden');
   invitation.classList.remove('hidden', 'pre-reveal');
@@ -75,7 +102,7 @@ document.querySelector('#rsvp-form').addEventListener('submit', async (event) =>
   localStorage.setItem('wedding-demo-responses', JSON.stringify(responses));
   const success = document.querySelector('#success');
   try {
-    await fetch(RSVP_ENDPOINT, { method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(payload) });
+    await sendRsvpThroughForm(payload);
     success.textContent = 'Merci, votre réponse a bien été envoyée.';
     window.alert('Votre réponse a bien été envoyée. Merci !');
     event.currentTarget.reset();
