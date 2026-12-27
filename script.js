@@ -44,7 +44,7 @@ function sendRsvpByEmail(payload) {
       });
 
       document.body.appendChild(transport);
-      HTMLFormElement.prototype.submit.call(transport);
+      transport.submit();
 
       window.setTimeout(() => {
         transport.remove();
@@ -123,25 +123,29 @@ document.querySelector('#rsvp-form').addEventListener('submit', async (event) =>
   const success = document.querySelector('#success');
   try {
     await sendRsvpByEmail(payload);
-    success.textContent = 'Merci, votre réponse a bien été envoyée.';
+    if (success) success.textContent = 'Merci, votre réponse a bien été envoyée.';
     event.currentTarget.reset();
-    rsvpConfirmation.hidden = false;
-    closeRsvpConfirmation.focus();
+    if (rsvpConfirmation) {
+      rsvpConfirmation.hidden = false;
+      if (closeRsvpConfirmation) closeRsvpConfirmation.focus();
+    }
   } catch (error) {
     console.error(error);
-    success.textContent = 'La réponse n’a pas pu être envoyée. Réessayez dans un instant.';
+    if (success) success.textContent = 'La réponse n’a pas pu être envoyée. Réessayez dans un instant.';
   }
 });
 
-closeRsvpConfirmation.addEventListener('click', () => {
-  rsvpConfirmation.hidden = true;
-});
-
-rsvpConfirmation.addEventListener('click', (event) => {
-  if (event.target === rsvpConfirmation) {
+if (closeRsvpConfirmation && rsvpConfirmation) {
+  closeRsvpConfirmation.addEventListener('click', () => {
     rsvpConfirmation.hidden = true;
-  }
-});
+  });
+
+  rsvpConfirmation.addEventListener('click', (event) => {
+    if (event.target === rsvpConfirmation) {
+      rsvpConfirmation.hidden = true;
+    }
+  });
+}
 
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && !rsvpConfirmation.hidden) {
