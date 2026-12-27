@@ -5,24 +5,42 @@ const transitionWash = document.querySelector('#transition-wash');
 const nameInput = document.querySelector('#name');
 const nameError = document.querySelector('#name-error');
 const blockedNames = new Set(['thibault', 'thibaud']);
-const RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzSgdr8rzhEwJmIehn3m6e4goZ7I4QCOC0QPbEhg2epyIC7hnnv_ee5p4tyeHr1LfAf/exec';
+const RSVP_EMAIL_ENDPOINT = 'https://formsubmit.co/dhallali94@gmail.com';
 const directInvite = new URLSearchParams(window.location.search).get('invite') === 'direct';
 document.documentElement.classList.add('reveal-enabled');
 
-function sendRsvpThroughForm(payload) {
+function sendRsvpByEmail(payload) {
   return new Promise((resolve, reject) => {
     try {
       const transport = document.createElement('form');
       transport.method = 'POST';
-      transport.action = RSVP_ENDPOINT;
+      transport.action = RSVP_EMAIL_ENDPOINT;
       transport.target = 'rsvp-submit-frame';
       transport.style.display = 'none';
 
-      const input = document.createElement('input');
-      input.type = 'hidden';
-      input.name = 'payload';
-      input.value = JSON.stringify(payload);
-      transport.appendChild(input);
+      const fields = {
+        _subject: 'Confirmation de présence 27.06.27',
+        _cc: 'elioth1@outlook.com',
+        _template: 'table',
+        _captcha: 'false',
+        'Prénom(s)': payload.prenoms || '',
+        'Cérémonie civile du 25 juin': payload.mairie || '',
+        'Célébration du 27 juin': payload.domaine || '',
+        'Nombre de personnes': payload.nombre || 1,
+        'Régime alimentaire': payload.regime || '',
+        'Allergies ou régime particulier': payload.allergies || '',
+        Chambre: payload.chambre || '',
+        Message: payload.message || ''
+      };
+
+      Object.entries(fields).forEach(([name, value]) => {
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = name;
+        input.value = value;
+        transport.appendChild(input);
+      });
+
       document.body.appendChild(transport);
       HTMLFormElement.prototype.submit.call(transport);
 
@@ -102,7 +120,7 @@ document.querySelector('#rsvp-form').addEventListener('submit', async (event) =>
   localStorage.setItem('wedding-demo-responses', JSON.stringify(responses));
   const success = document.querySelector('#success');
   try {
-    await sendRsvpThroughForm(payload);
+    await sendRsvpByEmail(payload);
     success.textContent = 'Merci, votre réponse a bien été envoyée.';
     window.alert('Votre réponse a bien été envoyée. Merci !');
     event.currentTarget.reset();
