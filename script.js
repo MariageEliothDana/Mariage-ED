@@ -13,14 +13,14 @@ async function sendRsvpByEmail(payload) {
   const fields = {
     _subject: 'Confirmation de présence 27.06.27',
     _cc: 'elioth1@outlook.com',
-    _template: 'table',
+    _template: 'box',
     _captcha: 'false',
     'Prénom(s)': payload.prenoms || '',
-    'Cérémonie civile du 25 juin': payload.mairie || '',
-    'Célébration du 27 juin': payload.domaine || '',
+    'Cérémonie civile': payload.mairie || '',
+    Célébration: payload.domaine || '',
     'Nombre de personnes': payload.nombre || 1,
     'Régime alimentaire': payload.regime || '',
-    'Allergies ou régime particulier': payload.allergies || '',
+    'Allergies / régime particulier': payload.allergies || '',
     Chambre: payload.chambre || '',
     Message: payload.message || ''
   };
