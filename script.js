@@ -4,6 +4,8 @@ const invitation = document.querySelector('#invitation');
 const transitionWash = document.querySelector('#transition-wash');
 const nameInput = document.querySelector('#name');
 const nameError = document.querySelector('#name-error');
+const rsvpConfirmation = document.querySelector('#rsvp-confirmation');
+const closeRsvpConfirmation = document.querySelector('#close-rsvp-confirmation');
 const blockedNames = new Set(['thibault', 'thibaud']);
 const RSVP_EMAIL_ENDPOINT = 'https://formsubmit.co/ajax/a1a774a28baba12c5bb7048d34c912fa';
 const directInvite = new URLSearchParams(window.location.search).get('invite') === 'direct';
@@ -109,9 +111,27 @@ document.querySelector('#rsvp-form').addEventListener('submit', async (event) =>
   try {
     await sendRsvpByEmail(payload);
     success.textContent = 'Merci, votre réponse a bien été envoyée.';
-    window.alert('Votre réponse a bien été envoyée. Merci !');
     event.currentTarget.reset();
+    rsvpConfirmation.hidden = false;
+    closeRsvpConfirmation.focus();
   } catch (error) {
+    console.error(error);
     success.textContent = 'La réponse n’a pas pu être envoyée. Réessayez dans un instant.';
+  }
+});
+
+closeRsvpConfirmation.addEventListener('click', () => {
+  rsvpConfirmation.hidden = true;
+});
+
+rsvpConfirmation.addEventListener('click', (event) => {
+  if (event.target === rsvpConfirmation) {
+    rsvpConfirmation.hidden = true;
+  }
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !rsvpConfirmation.hidden) {
+    rsvpConfirmation.hidden = true;
   }
 });

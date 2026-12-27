@@ -151,6 +151,14 @@
   </main>
   <div id="transition-wash" aria-hidden="true"></div>
   <iframe id="rsvp-submit-frame" name="rsvp-submit-frame" title="Envoi de la réponse par e-mail" aria-hidden="true" style="display:none"></iframe>
-  <script src="script.js?v=email-form-1"></script>
+  <div id="rsvp-confirmation" class="rsvp-modal" hidden>
+    <div class="rsvp-modal-card" role="dialog" aria-modal="true" aria-labelledby="rsvp-confirmation-title">
+      <p class="eyebrow">Merci</p>
+      <h2 id="rsvp-confirmation-title">Votre réponse a bien été envoyée</h2>
+      <p>Nous avons bien reçu votre confirmation de présence.</p>
+      <button id="close-rsvp-confirmation" type="button">Fermer</button>
+    </div>
+  </div>
+  <script src="script.js?v=email-form-2"></script>
 </body>
 </html>
