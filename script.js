@@ -5,7 +5,7 @@ const transitionWash = document.querySelector('#transition-wash');
 const nameInput = document.querySelector('#name');
 const nameError = document.querySelector('#name-error');
 const blockedNames = new Set(['thibault', 'thibaud']);
-const RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxB6T3lYpNpCChRQTH6WmZkPDwRJQ55hYIRXYocWJiMAWKDlmouvk2H5vALGyFp3sUq/exec';
+const RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyrT6NuR32bVlfRH9m2g0x8khvA1m-xMnNjK4FVV0zgRLdtnHD7gnxMYXA7nrpNw14h/exec';
 const directInvite = new URLSearchParams(window.location.search).get('invite') === 'direct';
 document.documentElement.classList.add('reveal-enabled');
 
