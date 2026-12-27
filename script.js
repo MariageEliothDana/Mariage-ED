@@ -107,7 +107,8 @@ document.querySelector('#access-form').addEventListener('submit', (event) => {
 });
 document.querySelector('#rsvp-form').addEventListener('submit', async (event) => {
   event.preventDefault();
-  const form = new FormData(event.currentTarget);
+  const rsvpForm = event.currentTarget;
+  const form = new FormData(rsvpForm);
   const response = Object.fromEntries(form.entries());
   const normalizedName = (response.name || '').trim().toLocaleLowerCase('fr-FR');
   if (blockedNames.has(normalizedName)) {
@@ -124,7 +125,7 @@ document.querySelector('#rsvp-form').addEventListener('submit', async (event) =>
   try {
     await sendRsvpByEmail(payload);
     if (success) success.textContent = 'Merci, votre réponse a bien été envoyée.';
-    event.currentTarget.reset();
+    rsvpForm.reset();
     if (rsvpConfirmation) {
       rsvpConfirmation.hidden = false;
       if (closeRsvpConfirmation) closeRsvpConfirmation.focus();
