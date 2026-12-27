@@ -108,8 +108,12 @@
 }
 .rsvp-form > .question-block > .question-label{
   position:relative;
+  border-top:2px solid #d6ddd4;
+  padding-top:.55rem;
 }
-.rsvp-form > .question-block > .question-label::before,
+.rsvp-form > .question-block > .question-label::before{
+  display:none;
+}
 .rsvp-form > .question-label:not(:first-child)::before{
   content:'';
   position:absolute;
