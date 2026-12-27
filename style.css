@@ -59,6 +59,8 @@
   border:0!important;
   box-shadow:none!important;
   text-decoration:none!important;
+  font-size:.88rem;
+  line-height:1.45;
 }
 
 /* Flèche fine et élégante, toujours juste sous le bouton sur mobile. */

@@ -3,6 +3,8 @@ const access = document.querySelector('#access');
 const invitation = document.querySelector('#invitation');
 const transitionWash = document.querySelector('#transition-wash');
 const nameInput = document.querySelector('#name');
+const nameError = document.querySelector('#name-error');
+const blockedNames = new Set(['thibault', 'thibaud']);
 const RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxB6T3lYpNpCChRQTH6WmZkPDwRJQ55hYIRXYocWJiMAWKDlmouvk2H5vALGyFp3sUq/exec';
 const directInvite = new URLSearchParams(window.location.search).get('invite') === 'direct';
 document.documentElement.classList.add('reveal-enabled');
@@ -60,6 +62,13 @@ document.querySelector('#rsvp-form').addEventListener('submit', async (event) =>
   event.preventDefault();
   const form = new FormData(event.currentTarget);
   const response = Object.fromEntries(form.entries());
+  const normalizedName = (response.name || '').trim().toLocaleLowerCase('fr-FR');
+  if (blockedNames.has(normalizedName)) {
+    nameError.textContent = 'Ce prénom ne peut pas être utilisé pour ce formulaire. Merci de contacter Elioth et Dana.';
+    nameInput.focus();
+    return;
+  }
+  nameError.textContent = '';
   const payload = { prenoms: response.name, mairie: response.mairie, domaine: response.domaine, nombre: 1, regime: response.dietType, allergies: response.diet, chambre: response.room, message: response.message };
   const responses = JSON.parse(localStorage.getItem('wedding-demo-responses') || '[]');
   responses.push({...response, nombre: 1, submittedAt: new Date().toISOString()});
