@@ -97,6 +97,29 @@
   margin-bottom:.25rem;
 }
 
+/* Séparateurs bien visibles entre chaque question, y compris sur mobile. */
+.rsvp-form > .question-block,
+.rsvp-form > .question-label:not(:first-child){
+  position:relative;
+  border-top:0!important;
+}
+.rsvp-form > .question-block::before,
+.rsvp-form > .question-label:not(:first-child)::before{
+  content:'';
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:2px;
+  background:#d6ddd4;
+}
+.rsvp-form > .question-block{
+  margin-top:.55rem;
+}
+.rsvp-form > .question-label:not(:first-child){
+  margin-top:.55rem;
+}
+
 /* Flèche fine et élégante, toujours juste sous le bouton sur mobile. */
 .hero-actions{display:contents}
 .scroll-cue{
