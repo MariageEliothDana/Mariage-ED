@@ -5,7 +5,7 @@ const transitionWash = document.querySelector('#transition-wash');
 const nameInput = document.querySelector('#name');
 const nameError = document.querySelector('#name-error');
 const blockedNames = new Set(['thibault', 'thibaud']);
-const RSVP_EMAIL_ENDPOINT = 'https://formsubmit.co/dhallali94@gmail.com';
+const RSVP_EMAIL_ENDPOINT = 'https://formsubmit.co/a1a774a28baba12c5bb7048d34c912fa';
 const directInvite = new URLSearchParams(window.location.search).get('invite') === 'direct';
 document.documentElement.classList.add('reveal-enabled');
 
