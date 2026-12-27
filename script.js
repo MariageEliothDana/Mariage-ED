@@ -64,7 +64,7 @@ document.querySelector('#rsvp-form').addEventListener('submit', async (event) =>
   const response = Object.fromEntries(form.entries());
   const normalizedName = (response.name || '').trim().toLocaleLowerCase('fr-FR');
   if (blockedNames.has(normalizedName)) {
-    nameError.textContent = 'Ce prénom ne peut pas être utilisé pour ce formulaire. Merci de contacter Elioth et Dana.';
+    nameError.textContent = 'Ce prénom ne figure pas dans la liste des invités. Veuillez contacter Elioth et Dana.';
     nameInput.focus();
     return;
   }
@@ -77,6 +77,7 @@ document.querySelector('#rsvp-form').addEventListener('submit', async (event) =>
   try {
     await fetch(RSVP_ENDPOINT, { method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(payload) });
     success.textContent = 'Merci, votre réponse a bien été envoyée.';
+    window.alert('Votre réponse a bien été envoyée. Merci !');
     event.currentTarget.reset();
     updateGuestOptions();
   } catch (error) {
