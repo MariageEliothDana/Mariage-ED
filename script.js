@@ -124,7 +124,6 @@ document.querySelector('#rsvp-form').addEventListener('submit', async (event) =>
     success.textContent = 'Merci, votre réponse a bien été envoyée.';
     window.alert('Votre réponse a bien été envoyée. Merci !');
     event.currentTarget.reset();
-    updateGuestOptions();
   } catch (error) {
     success.textContent = 'La réponse n’a pas pu être envoyée. Réessayez dans un instant.';
   }
