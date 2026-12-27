@@ -63,6 +63,17 @@
   line-height:1.45;
 }
 
+/* Sépare clairement chaque question du formulaire. */
+.rsvp-form > .question-label:not(:first-child){
+  border-top:1px solid #e4e6df;
+  padding-top:1.2rem;
+}
+.rsvp-form > .question-block{
+  border-top:1px solid #e4e6df;
+  border-bottom:0;
+  padding-top:1rem;
+}
+
 /* Flèche fine et élégante, toujours juste sous le bouton sur mobile. */
 .hero-actions{display:contents}
 .scroll-cue{
