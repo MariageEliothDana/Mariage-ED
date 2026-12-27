@@ -5,53 +5,40 @@ const transitionWash = document.querySelector('#transition-wash');
 const nameInput = document.querySelector('#name');
 const nameError = document.querySelector('#name-error');
 const blockedNames = new Set(['thibault', 'thibaud']);
-const RSVP_EMAIL_ENDPOINT = 'https://formsubmit.co/a1a774a28baba12c5bb7048d34c912fa';
+const RSVP_EMAIL_ENDPOINT = 'https://formsubmit.co/ajax/a1a774a28baba12c5bb7048d34c912fa';
 const directInvite = new URLSearchParams(window.location.search).get('invite') === 'direct';
 document.documentElement.classList.add('reveal-enabled');
 
-function sendRsvpByEmail(payload) {
-  return new Promise((resolve, reject) => {
-    try {
-      const transport = document.createElement('form');
-      transport.method = 'POST';
-      transport.action = RSVP_EMAIL_ENDPOINT;
-      transport.target = 'rsvp-submit-frame';
-      transport.style.display = 'none';
+async function sendRsvpByEmail(payload) {
+  const fields = {
+    _subject: 'Confirmation de présence 27.06.27',
+    _cc: 'elioth1@outlook.com',
+    _template: 'table',
+    _captcha: 'false',
+    'Prénom(s)': payload.prenoms || '',
+    'Cérémonie civile du 25 juin': payload.mairie || '',
+    'Célébration du 27 juin': payload.domaine || '',
+    'Nombre de personnes': payload.nombre || 1,
+    'Régime alimentaire': payload.regime || '',
+    'Allergies ou régime particulier': payload.allergies || '',
+    Chambre: payload.chambre || '',
+    Message: payload.message || ''
+  };
 
-      const fields = {
-        _subject: 'Confirmation de présence 27.06.27',
-        _cc: 'elioth1@outlook.com',
-        _template: 'table',
-        _captcha: 'false',
-        'Prénom(s)': payload.prenoms || '',
-        'Cérémonie civile du 25 juin': payload.mairie || '',
-        'Célébration du 27 juin': payload.domaine || '',
-        'Nombre de personnes': payload.nombre || 1,
-        'Régime alimentaire': payload.regime || '',
-        'Allergies ou régime particulier': payload.allergies || '',
-        Chambre: payload.chambre || '',
-        Message: payload.message || ''
-      };
-
-      Object.entries(fields).forEach(([name, value]) => {
-        const input = document.createElement('input');
-        input.type = 'hidden';
-        input.name = name;
-        input.value = value;
-        transport.appendChild(input);
-      });
-
-      document.body.appendChild(transport);
-      HTMLFormElement.prototype.submit.call(transport);
-
-      window.setTimeout(() => {
-        transport.remove();
-        resolve();
-      }, 1200);
-    } catch (error) {
-      reject(error);
-    }
+  const response = await fetch(RSVP_EMAIL_ENDPOINT, {
+    method: 'POST',
+    headers: { Accept: 'application/json' },
+    body: new URLSearchParams(fields)
   });
+
+  if (!response.ok) {
+    throw new Error(`Envoi refusé (${response.status})`);
+  }
+
+  const result = await response.json();
+  if (result.success === false) {
+    throw new Error(result.message || 'Envoi refusé par le service e-mail.');
+  }
 }
 
 if (directInvite) {
