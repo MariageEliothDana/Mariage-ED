@@ -7,52 +7,21 @@ const nameError = document.querySelector('#name-error');
 const rsvpConfirmation = document.querySelector('#rsvp-confirmation');
 const closeRsvpConfirmation = document.querySelector('#close-rsvp-confirmation');
 const blockedNames = new Set(['thibault', 'thibaud']);
-const RSVP_EMAIL_ENDPOINT = 'https://formsubmit.co/a1a774a28baba12c5bb7048d34c912fa';
+const RSVP_EMAIL_ENDPOINT = 'https://www.cocolapralinepatisserie.com/api/send-wedding-rsvp';
 const directInvite = new URLSearchParams(window.location.search).get('invite') === 'direct';
 document.documentElement.classList.add('reveal-enabled');
 
 function sendRsvpByEmail(payload) {
-  return new Promise((resolve, reject) => {
-    try {
-      const fields = {
-        _subject: 'Confirmation de présence 27.06.27',
-        _cc: 'elioth1@outlook.com',
-        _template: 'box',
-        _captcha: 'false',
-        'Prénom(s)': payload.prenoms || '',
-        'Cérémonie civile': payload.mairie || '',
-        Célébration: payload.domaine || '',
-        'Nombre de personnes': payload.nombre || 1,
-        'Régime alimentaire': payload.regime || '',
-        'Allergies / régime particulier': payload.allergies || '',
-        Chambre: payload.chambre || '',
-        Message: payload.message || ''
-      };
-
-      const transport = document.createElement('form');
-      transport.method = 'POST';
-      transport.action = RSVP_EMAIL_ENDPOINT;
-      transport.target = 'rsvp-submit-frame';
-      transport.style.display = 'none';
-
-      Object.entries(fields).forEach(([name, value]) => {
-        const input = document.createElement('input');
-        input.type = 'hidden';
-        input.name = name;
-        input.value = value;
-        transport.appendChild(input);
-      });
-
-      document.body.appendChild(transport);
-      transport.submit();
-
-      window.setTimeout(() => {
-        transport.remove();
-        resolve();
-      }, 1200);
-    } catch (error) {
-      reject(error);
+  return fetch(RSVP_EMAIL_ENDPOINT, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  }).then(async (response) => {
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || !result.ok) {
+      throw new Error(result.error || 'Échec de l’envoi de l’email');
     }
+    return result;
   });
 }
 
